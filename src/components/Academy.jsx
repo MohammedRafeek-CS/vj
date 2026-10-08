@@ -1,0 +1,253 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BookOpen, Award, X } from 'lucide-react';
+import { CONFIG } from '../config';
+
+const Academy = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState('');
+
+  const courses = [
+    { title: "Basic to Advanced Makeup", level: "Beginner", desc: "Comprehensive training from fundamentals to advanced techniques." },
+    { title: "Professional Bridal Makeup", level: "Advanced", desc: "Master the art of creating flawless bridal looks for different traditions." },
+    { title: "Groom Makeup and Grooming", level: "Beginner", desc: "Techniques for natural male grooming and subtle enhancements." },
+    { title: "Professional Hairstyling", level: "All Levels", desc: "From basic blow-dries to intricate bridal up-dos and braids." },
+    { title: "Skin Care and Facial Techniques", level: "Beginner", desc: "Learn skin analysis, prep, and various facial treatments." },
+    { title: "Self-Makeup Course", level: "Beginner", desc: "Perfect your own everyday and party looks with expert guidance." }
+  ];
+
+  const handleApply = (courseTitle) => {
+    setSelectedCourse(courseTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    
+    // Basic validation handled by HTML5 required attributes
+    
+    let msg = `*New Course Application*\n`;
+    msg += `Name: ${data.name}\n`;
+    msg += `Mobile: ${data.mobile}\n`;
+    msg += `Course: ${data.course}\n`;
+    if(data.email) msg += `Email: ${data.email}\n`;
+    if(data.age) msg += `Age: ${data.age}\n`;
+    msg += `Experience: ${data.experience}\n`;
+    if(data.batch) msg += `Preferred Batch: ${data.batch}\n`;
+    if(data.message) msg += `Message: ${data.message}`;
+
+    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    setIsModalOpen(false);
+  };
+
+  return (
+    <section id="academy" className="bg-cream">
+      <div className="container">
+        <div className="text-center">
+          <h2 className="section-title">Learn. Create. Shine.</h2>
+          <p className="section-subtitle">
+            Turn your passion for beauty into practical skills with our beauty courses. Contact us for course details.
+          </p>
+        </div>
+
+        <div className="courses-grid">
+          {courses.map((course, idx) => (
+            <motion.div 
+              key={idx}
+              className="card course-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+            >
+              <div className="course-header">
+                <BookOpen size={24} className="course-icon" />
+                <span className="course-level">{course.level}</span>
+              </div>
+              <h3 className="course-title">{course.title}</h3>
+              <p className="course-desc">{course.desc}</p>
+              <button 
+                onClick={() => handleApply(course.title)}
+                className="btn btn-outline w-full mt-4"
+              >
+                Apply Now
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Application Modal */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="modal-backdrop">
+            <motion.div 
+              className="modal-content"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+            >
+              <button className="modal-close" onClick={() => setIsModalOpen(false)}>
+                <X size={24} />
+              </button>
+              <h3 className="modal-title">Course Application</h3>
+              <form onSubmit={handleFormSubmit} className="application-form">
+                <div className="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" name="name" className="form-control" required />
+                </div>
+                <div className="form-group">
+                  <label>Mobile Number *</label>
+                  <input type="tel" name="mobile" pattern="[0-9]{10}" title="10 digit mobile number" className="form-control" required />
+                </div>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" className="form-control" />
+                  </div>
+                  <div className="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" className="form-control" />
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label>Course Interested In *</label>
+                  <select name="course" className="form-control" defaultValue={selectedCourse} required>
+                    {courses.map(c => <option key={c.title} value={c.title}>{c.title}</option>)}
+                    <option value="Complete Beautician Course">Complete Beautician Course</option>
+                  </select>
+                </div>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Preferred Batch</label>
+                    <select name="batch" className="form-control">
+                      <option value="">Select...</option>
+                      <option value="Weekday Morning">Weekday Morning</option>
+                      <option value="Weekday Afternoon">Weekday Afternoon</option>
+                      <option value="Weekend">Weekend</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label>Previous Experience</label>
+                    <select name="experience" className="form-control">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Professional">Professional</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label>Message (Optional)</label>
+                  <textarea name="message" className="form-control" rows="2"></textarea>
+                </div>
+                <div className="form-group checkbox-group">
+                  <input type="checkbox" id="consent" required />
+                  <label htmlFor="consent">I consent to being contacted regarding this course application.</label>
+                </div>
+                <button type="submit" className="btn btn-primary w-full">Submit Application</button>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <style>{`
+        .courses-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 2rem;
+        }
+        .course-card {
+          padding: 2rem;
+          display: flex;
+          flex-direction: column;
+        }
+        .course-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1.5rem;
+        }
+        .course-icon {
+          color: var(--primary);
+        }
+        .course-level {
+          background: var(--primary-light);
+          color: var(--primary-dark);
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+          font-size: 0.85rem;
+          font-weight: 500;
+        }
+        .course-title {
+          font-size: 1.25rem;
+          margin-bottom: 1rem;
+        }
+        .course-desc {
+          color: var(--text-light);
+          flex-grow: 1;
+        }
+        .w-full { width: 100%; justify-content: center; }
+        .mt-4 { margin-top: 1.5rem; }
+
+        /* Modal Styles */
+        .modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(0,0,0,0.5);
+          backdrop-filter: blur(5px);
+          z-index: 2000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem;
+        }
+        .modal-content {
+          background: var(--white);
+          border-radius: 20px;
+          padding: 2.5rem;
+          width: 100%;
+          max-width: 600px;
+          max-height: 90vh;
+          overflow-y: auto;
+          position: relative;
+        }
+        .modal-close {
+          position: absolute;
+          top: 1.5rem;
+          right: 1.5rem;
+          background: none;
+          color: var(--text-light);
+        }
+        .modal-title {
+          font-size: 1.8rem;
+          margin-bottom: 2rem;
+          text-align: center;
+        }
+        .form-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .checkbox-group {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .checkbox-group label {
+          font-size: 0.9rem;
+          font-weight: 400;
+          margin-top: -2px;
+        }
+        
+        @media (max-width: 576px) {
+          .form-grid { grid-template-columns: 1fr; gap: 0; }
+        }
+      `}</style>
+    </section>
+  );
+};
+
+export default Academy;
