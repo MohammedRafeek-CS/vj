@@ -52,30 +52,33 @@ const Academy = () => {
           </p>
         </div>
 
-        <div className="courses-grid">
-          {courses.map((course, idx) => (
-            <motion.div 
-              key={idx}
-              className="card course-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-            >
-              <div className="course-header">
-                <BookOpen size={24} className="course-icon" />
-                <span className="course-level">{course.level}</span>
-              </div>
-              <h3 className="course-title">{course.title}</h3>
-              <p className="course-desc">{course.desc}</p>
-              <button 
-                onClick={() => handleApply(course.title)}
-                className="btn btn-outline w-full mt-4"
+        <div className="courses-scroll-container">
+          <p className="courses-scroll-hint">Scroll down to explore all courses</p>
+          <div className="courses-grid">
+            {courses.map((course, idx) => (
+              <motion.div 
+                key={idx}
+                className="card course-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
               >
-                Apply Now
-              </button>
-            </motion.div>
-          ))}
+                <div className="course-header">
+                  <BookOpen size={20} className="course-icon" />
+                  <span className="course-level">{course.level}</span>
+                </div>
+                <h3 className="course-title">{course.title}</h3>
+                <p className="course-desc">{course.desc}</p>
+                <button 
+                  onClick={() => handleApply(course.title)}
+                  className="btn btn-outline w-full mt-4 btn-sm"
+                >
+                  Apply Now
+                </button>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -154,13 +157,38 @@ const Academy = () => {
       </AnimatePresence>
 
       <style>{`
+        .courses-scroll-container {
+          max-height: 60vh;
+          overflow-y: auto;
+          padding: 0.5rem;
+          scrollbar-width: thin;
+          scrollbar-color: var(--primary) #f0f0f0;
+        }
+        .courses-scroll-container::-webkit-scrollbar {
+          width: 6px;
+        }
+        .courses-scroll-container::-webkit-scrollbar-track {
+          background: #f0f0f0;
+          border-radius: 10px;
+        }
+        .courses-scroll-container::-webkit-scrollbar-thumb {
+          background-color: var(--primary);
+          border-radius: 10px;
+        }
+        .courses-scroll-hint {
+          text-align: center;
+          font-size: 0.85rem;
+          color: var(--text-light);
+          margin-bottom: 1rem;
+          font-style: italic;
+        }
         .courses-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-          gap: 2rem;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
         }
         .course-card {
-          padding: 2rem;
+          padding: 1.5rem;
           display: flex;
           flex-direction: column;
         }
@@ -168,7 +196,7 @@ const Academy = () => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 1.5rem;
+          margin-bottom: 1rem;
         }
         .course-icon {
           color: var(--primary);
@@ -176,21 +204,34 @@ const Academy = () => {
         .course-level {
           background: var(--primary-light);
           color: var(--primary-dark);
-          padding: 0.25rem 0.75rem;
+          padding: 0.2rem 0.6rem;
           border-radius: 20px;
-          font-size: 0.85rem;
+          font-size: 0.75rem;
           font-weight: 500;
         }
         .course-title {
-          font-size: 1.25rem;
-          margin-bottom: 1rem;
+          font-size: 1.1rem;
+          margin-bottom: 0.5rem;
         }
         .course-desc {
           color: var(--text-light);
+          font-size: 0.85rem;
           flex-grow: 1;
         }
         .w-full { width: 100%; justify-content: center; }
-        .mt-4 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: auto; padding-top: 1rem; }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+        
+        @media (max-width: 992px) {
+          .courses-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+          .courses-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+          .course-card { padding: 1rem; }
+          .course-title { font-size: 1rem; }
+          .course-desc { font-size: 0.8rem; }
+          .course-header { margin-bottom: 0.5rem; }
+        }
 
         /* Modal Styles */
         .modal-backdrop {

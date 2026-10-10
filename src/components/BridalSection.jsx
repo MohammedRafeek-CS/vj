@@ -4,7 +4,7 @@ import { CONFIG } from '../config';
 
 const BridalSection = () => {
   const handleBooking = (type) => {
-    const msg = encodeURIComponent(`Hi VJ Make Over, I would like to book a ${type} makeup service.`);
+    const msg = encodeURIComponent(`Hi Viju's Make Over, I would like to book a ${type} makeup service.`);
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
   };
 

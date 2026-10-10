@@ -12,10 +12,10 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
         >
           <span className="tagline">Unleash Your True Beauty</span>
-          <h1 className="hero-title">VJ Make Over</h1>
+          <h1 className="hero-title">Viju's Make Over</h1>
           <p className="hero-description">
-            Your beauty, our passion. Discover flawless bridal makeovers, elegant groom styling, 
-            gorgeous hairstyles, personalized beauty treatments, and professional beauty courses.
+            Welcome to Viju's Make Over, a premium beauty studio and academy dedicated to enhancing your natural beauty.
+            We specialize in creating flawless looks for your most special days and offering professional beauty education for aspiring artists.
           </p>
           <div className="hero-buttons">
             <a href="#contact" className="btn btn-primary">Book an Appointment</a>
@@ -33,7 +33,7 @@ const Hero = () => {
           align-items: center;
           justify-content: center;
           text-align: center;
-          background-image: url('https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&q=80&w=1600');
+          background-image: url('/images/hero-bg.jpg');
           background-size: cover;
           background-position: center;
           background-attachment: fixed;
@@ -86,8 +86,33 @@ const Hero = () => {
         }
         
         @media (max-width: 768px) {
-          .hero-title { font-size: 3rem; }
-          .hero-description { font-size: 1rem; }
+          .hero { 
+            min-height: auto; 
+            padding-top: 70px; /* Account for navbar */
+            background-image: none; 
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, #fff5f2, #d49a89);
+          }
+          .hero::before {
+            content: '';
+            width: 100%;
+            height: 350px;
+            background-image: url('/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            display: block;
+          }
+          .hero-overlay {
+            display: none;
+          }
+          .hero-content {
+            padding: 2.5rem 1rem 4rem 1rem;
+          }
+          .hero-title { font-size: 2.5rem; margin-bottom: 1rem; }
+          .hero-description { font-size: 0.95rem; margin-bottom: 2rem; color: #333; }
+          .hero-buttons { gap: 0.8rem; }
+          .hero-buttons .btn { font-size: 0.85rem; padding: 0.7rem 1.2rem; width: 100%; margin-bottom: 0.5rem; }
         }
       `}</style>
     </section>

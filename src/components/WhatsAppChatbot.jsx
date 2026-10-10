@@ -35,7 +35,7 @@ const WhatsAppChatbot = () => {
             <div className="chat-header">
               <div className="chat-title">
                 <span className="online-dot"></span>
-                VJ Make Over
+                Viju's Make Over
               </div>
               <button className="chat-close" onClick={() => setIsOpen(false)}>
                 <X size={20} />
@@ -44,7 +44,7 @@ const WhatsAppChatbot = () => {
             
             <div className="chat-body">
               <div className="chat-bubble bot-bubble">
-                Hello! Welcome to VJ Make Over. How can we help you look beautiful today?
+                Hello! Welcome to Viju's Make Over. How can we help you look beautiful today?
               </div>
               
               <div className="quick-replies">

@@ -24,11 +24,10 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Bridal & Groom', href: '#bridal' },
-    { name: 'Beauty Courses', href: '#academy' },
     { name: 'Gallery', href: '#gallery' },
+    { name: 'Beauty Course', href: '#academy' },
+    { name: 'Fashion', href: '#fashion' },
+    { name: 'Services', href: '#services' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -38,7 +37,7 @@ const Navbar = () => {
       <div className="container nav-container">
         <a href="#home" className="logo">
           <img src="/images/logo.jpg" alt="Logo" className="nav-logo-img" />
-          VJ Make Over
+          Viju's Make Over
         </a>
 
         {/* Desktop Nav */}
@@ -138,6 +137,7 @@ const Navbar = () => {
           font-weight: 500;
           font-size: 0.95rem;
           transition: color 0.3s;
+          white-space: nowrap;
         }
         .nav-links a:hover {
           color: var(--primary);

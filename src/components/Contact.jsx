@@ -176,15 +176,16 @@ const Contact = () => {
           padding: 0;
         }
         .contact-form-card {
-          padding: 3rem;
+          padding: 2rem;
         }
         .contact-form-card h3 {
-          font-size: 1.8rem;
+          font-size: 1.6rem;
           margin-bottom: 0.5rem;
         }
         .form-desc {
           color: var(--text-light);
-          margin-bottom: 2rem;
+          margin-bottom: 1.5rem;
+          font-size: 0.9rem;
         }
         .form-grid {
           display: grid;
@@ -206,8 +207,8 @@ const Contact = () => {
         .mr-2 { margin-right: 0.5rem; }
         
         @media (max-width: 992px) {
-          .contact-grid { grid-template-columns: 1fr; }
-          .contact-form-card { padding: 2rem 1.5rem; }
+          .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+          .contact-form-card, .info-card { padding: 1.5rem 1rem; }
         }
       `}</style>
     </section>

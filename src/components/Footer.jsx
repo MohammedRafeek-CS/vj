@@ -12,10 +12,10 @@ const Footer = () => {
           <div className="footer-brand">
             <h2 className="footer-logo">
               <img src="/images/logo.jpg" alt="Logo" className="footer-logo-img" />
-              VJ Make Over
+              Viju's Make Over
             </h2>
             <p className="footer-desc">
-              Your beauty, our passion. A premium beauty studio and academy offering top-tier makeup, hair, and beauty services.
+              Welcome to Viju's Make Over, a premium beauty studio and academy dedicated to enhancing your natural beauty. We specialize in creating flawless looks for your most special days and offering professional beauty education for aspiring artists.
             </p>
             <div className="footer-social">
               <a href={CONFIG.instagram} target="_blank" rel="noreferrer" className="social-link">
@@ -38,8 +38,6 @@ const Footer = () => {
           <div className="footer-links">
             <h3>Beauty Services</h3>
             <ul>
-              <li><a href="#bridal">Bridal Makeup</a></li>
-              <li><a href="#bridal">Groom Makeup</a></li>
               <li><a href="#services">Hair Styling</a></li>
               <li><a href="#services">Party Makeup</a></li>
               <li><a href="#services">Skin Care</a></li>
@@ -58,7 +56,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} VJ Make Over. All Rights Reserved.</p>
+          <p>&copy; {currentYear} Viju's Make Over. All Rights Reserved.</p>
         </div>
       </div>
 
@@ -93,7 +91,7 @@ const Footer = () => {
           color: #b0b0b0;
           margin-bottom: 1.5rem;
           line-height: 1.8;
-          max-width: 300px;
+          max-width: 450px;
         }
         .footer-social {
           display: flex;

@@ -16,7 +16,7 @@ const Services = () => {
   ];
 
   const handleEnquire = (serviceName) => {
-    const msg = encodeURIComponent(`Hi VJ Make Over, I would like to enquire about ${serviceName}.`);
+    const msg = encodeURIComponent(`Hi Viju's Make Over, I would like to enquire about ${serviceName}.`);
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
   };
 
@@ -28,40 +28,69 @@ const Services = () => {
           <p className="section-subtitle">Experience luxury and perfection with our wide range of personalized beauty services.</p>
         </div>
 
-        <div className="services-grid">
-          {services.map((service, idx) => (
-            <motion.div
-              key={idx}
-              className="card service-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-            >
-              <div className="service-img-wrap">
-                <img src={service.img.includes('unsplash') ? `${service.img}&w=400` : service.img} alt={service.title} className="service-img" loading="lazy" width="400" height="300" />
-                <div className="service-icon">{service.icon}</div>
-              </div>
-              <div className="service-content">
-                <h3>{service.title}</h3>
-                <p>{service.desc}</p>
-                <button
-                  onClick={() => handleEnquire(service.title)}
-                  className="btn btn-outline btn-sm mt-3"
-                >
-                  Enquire on WhatsApp
-                </button>
-              </div>
-            </motion.div>
-          ))}
+        <div className="services-scroll-container">
+          <p className="services-scroll-hint">Scroll down to explore more services</p>
+          <div className="services-grid">
+            {services.map((service, idx) => (
+              <motion.div
+                key={idx}
+                className="card service-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+              >
+                <div className="service-img-wrap">
+                  <img src={service.img.includes('unsplash') ? `${service.img}&w=400` : service.img} alt={service.title} className="service-img" loading="lazy" width="400" height="300" />
+                  <div className="service-icon">{service.icon}</div>
+                </div>
+                <div className="service-content">
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <button
+                    onClick={() => handleEnquire(service.title)}
+                    className="btn btn-outline btn-sm mt-3"
+                  >
+                    Enquire on WhatsApp
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
       <style>{`
+        .services-scroll-container {
+          max-height: 70vh;
+          overflow-y: auto;
+          padding: 0.5rem;
+          /* Custom scrollbar for a clean look */
+          scrollbar-width: thin;
+          scrollbar-color: var(--primary) #f0f0f0;
+        }
+        .services-scroll-container::-webkit-scrollbar {
+          width: 6px;
+        }
+        .services-scroll-container::-webkit-scrollbar-track {
+          background: #f0f0f0;
+          border-radius: 10px;
+        }
+        .services-scroll-container::-webkit-scrollbar-thumb {
+          background-color: var(--primary);
+          border-radius: 10px;
+        }
+        .services-scroll-hint {
+          text-align: center;
+          font-size: 0.85rem;
+          color: var(--text-light);
+          margin-bottom: 1rem;
+          font-style: italic;
+        }
         .services-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-          gap: 2rem;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1.5rem;
         }
         .service-card {
           display: flex;
@@ -69,7 +98,7 @@ const Services = () => {
         }
         .service-img-wrap {
           position: relative;
-          height: 200px;
+          height: 140px; /* Reduced for compactness */
           overflow: hidden;
         }
         .service-img {
@@ -83,11 +112,11 @@ const Services = () => {
         }
         .service-icon {
           position: absolute;
-          bottom: -20px;
-          right: 20px;
+          bottom: -15px;
+          right: 15px;
           background: var(--white);
           color: var(--primary);
-          width: 50px; height: 50px;
+          width: 35px; height: 35px;
           border-radius: 50%;
           display: flex;
           align-items: center;
@@ -95,22 +124,41 @@ const Services = () => {
           box-shadow: 0 4px 10px rgba(0,0,0,0.1);
           z-index: 2;
         }
+        .service-icon svg {
+          width: 18px; height: 18px;
+        }
         .service-content {
-          padding: 2rem 1.5rem 1.5rem;
+          padding: 1.25rem 1rem 1rem;
           flex-grow: 1;
           display: flex;
           flex-direction: column;
         }
         .service-content h3 {
-          margin-bottom: 0.5rem;
-          font-size: 1.25rem;
+          margin-bottom: 0.3rem;
+          font-size: 1.1rem;
         }
         .service-content p {
           color: var(--text-light);
-          font-size: 0.95rem;
+          font-size: 0.85rem;
           flex-grow: 1;
+          margin-bottom: 0.5rem;
         }
-        .mt-3 { margin-top: 1rem; }
+        .btn-sm {
+          padding: 0.4rem 0.8rem;
+          font-size: 0.8rem;
+        }
+        .mt-3 { margin-top: auto; }
+        
+        @media (max-width: 1024px) {
+          .services-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+          .services-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+          .service-img-wrap { height: 120px; }
+          .service-content { padding: 1rem 0.75rem 0.75rem; }
+          .service-content h3 { font-size: 1rem; }
+          .service-content p { font-size: 0.8rem; }
+        }
       `}</style>
     </section>
   );
