@@ -152,7 +152,7 @@ const Fashion = () => {
         @media (max-width: 768px) {
           .fashion-scroll-container { max-height: 450px; }
           .fashion-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 12px; }
-          .item-1 { grid-column: span 2; grid-row: span 2; }
+          .item-1 { grid-column: span 2; grid-row: span 3; }
           .item-2 { grid-column: span 1; grid-row: span 2; }
           .item-3 { grid-column: span 1; grid-row: span 2; }
           .item-4 { grid-column: span 2; grid-row: span 2; }

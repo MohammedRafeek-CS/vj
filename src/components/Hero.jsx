@@ -86,33 +86,27 @@ const Hero = () => {
         }
         
         @media (max-width: 768px) {
-          .hero { 
-            min-height: auto; 
-            padding-top: 70px; /* Account for navbar */
-            background-image: none; 
-            display: flex;
-            flex-direction: column;
-            background: linear-gradient(to bottom, #fff5f2, #d49a89);
-          }
-          .hero::before {
-            content: '';
-            width: 100%;
-            height: 350px;
-            background-image: url('/images/hero-bg.jpg');
-            background-size: cover;
-            background-position: center center;
-            display: block;
+          .hero {
+            padding-top: 60px;
+            min-height: 85vh;
+            background-size: 100% auto; /* Makes the image fully visible across the width */
+            background-repeat: no-repeat;
+            background-position: top center;
+            background-color: #dfb2a4; /* Smooth fallback color to blend with the image */
+            background-attachment: scroll;
           }
           .hero-overlay {
-            display: none;
+            /* Create a gradient that blends the bottom of the image smoothly */
+            background: linear-gradient(to bottom, rgba(255,245,242,0.6) 0%, rgba(223,178,164,0.95) 40%, rgba(212,154,137,1) 100%);
           }
           .hero-content {
-            padding: 2.5rem 1rem 4rem 1rem;
+            padding: 1rem;
+            margin-top: 2rem; /* Push text down slightly to let the image show at the top */
           }
-          .hero-title { font-size: 2.5rem; margin-bottom: 1rem; }
-          .hero-description { font-size: 0.95rem; margin-bottom: 2rem; color: #333; }
+          .hero-title { font-size: 2.8rem; margin-bottom: 1rem; }
+          .hero-description { font-size: 1rem; margin-bottom: 2rem; color: var(--text-dark); font-weight: 500; }
           .hero-buttons { gap: 0.8rem; }
-          .hero-buttons .btn { font-size: 0.85rem; padding: 0.7rem 1.2rem; width: 100%; margin-bottom: 0.5rem; }
+          .hero-buttons .btn { font-size: 0.9rem; padding: 0.7rem 1.2rem; width: 100%; margin-bottom: 0.5rem; }
         }
       `}</style>
     </section>

@@ -76,25 +76,27 @@ const Gallery = () => {
               ))}
             </div>
 
-            <motion.div layout className="gallery-grid">
-              <AnimatePresence>
-                {filteredImages.map((img, idx) => (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.3 }}
-                    key={img.id}
-                    className="gallery-item"
-                    onClick={() => setLightboxIndex(idx)}
-                  >
-                    <img src={img.src.includes('unsplash') ? `${img.src}&w=600` : img.src} alt={img.alt} loading="lazy" width="300" height="400" />
-                    <div className="gallery-item-overlay"></div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
+            <div className="gallery-grid-wrapper">
+              <motion.div layout className="gallery-grid">
+                <AnimatePresence>
+                  {filteredImages.map((img, idx) => (
+                    <motion.div
+                      layout
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      transition={{ duration: 0.3 }}
+                      key={img.id}
+                      className="gallery-item"
+                      onClick={() => setLightboxIndex(idx)}
+                    >
+                      <img src={img.src.includes('unsplash') ? `${img.src}&w=600` : img.src} alt={img.alt} loading="lazy" width="300" height="400" />
+                      <div className="gallery-item-overlay"></div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </div>
 
           </div>
           <AnimatePresence>
@@ -180,6 +182,27 @@ const Gallery = () => {
           color: var(--white);
           border-color: var(--primary);
         }
+        .gallery-grid-wrapper {
+          max-height: calc(100vh - 120px);
+          max-height: 500px; /* Aligns with featured image max-height */
+          overflow-y: auto;
+          overflow-x: hidden;
+          padding-right: 5px; /* Prevent scrollbar clipping */
+          scrollbar-width: thin;
+          scrollbar-color: var(--primary-light) transparent;
+        }
+        
+        .gallery-grid-wrapper::-webkit-scrollbar {
+          width: 4px;
+        }
+        .gallery-grid-wrapper::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .gallery-grid-wrapper::-webkit-scrollbar-thumb {
+          background: var(--primary-light);
+          border-radius: 10px;
+        }
+
         .gallery-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -201,11 +224,13 @@ const Gallery = () => {
           .gallery-layout-wrapper { flex-direction: column; gap: 1.5rem; }
           .layout-left { width: 100%; height: 300px; }
           .featured-image-wrapper { position: static; height: 100%; max-height: 300px; }
+          .gallery-grid-wrapper { max-height: 600px; }
           .gallery-grid { grid-template-columns: repeat(3, 1fr); }
           .preview-open .gallery-grid { grid-template-columns: repeat(2, 1fr); }
           .preview-open .layout-left { display: flex; }
         }
         @media (max-width: 768px) {
+          .gallery-grid-wrapper { max-height: 450px; }
           .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; gap: 12px; }
           .preview-open .gallery-grid { grid-template-columns: repeat(1, 1fr); }
           .layout-left { height: 200px; }
