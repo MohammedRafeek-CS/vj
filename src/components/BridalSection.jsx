@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { CONFIG } from '../config';
 
-const BridalSection = () => {
+const Section = () => {
   const handleBooking = (type) => {
     const msg = encodeURIComponent(`Hi Viju's Make Over, I would like to book a ${type} makeup service.`);
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
@@ -28,7 +28,7 @@ const BridalSection = () => {
           >
             <img src="/images/vj16.png" alt="South Indian Bridal Makeup" loading="lazy" width="600" height="800" />
             <div className="bridal-overlay">
-              <h3>South Indian Bridal Makeup</h3>
+              <h3>South Indian al Makeup</h3>
               <button onClick={() => handleBooking("Bridal")} className="btn btn-primary mt-3">Book Bridal Makeup</button>
             </div>
           </motion.div>

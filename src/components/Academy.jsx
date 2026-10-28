@@ -9,11 +9,11 @@ const Academy = () => {
 
   const courses = [
     { title: "Basic to Advanced Makeup", level: "Beginner", desc: "Comprehensive training from fundamentals to advanced techniques." },
-    { title: "Professional Bridal Makeup", level: "Advanced", desc: "Master the art of creating flawless bridal looks for different traditions." },
-    { title: "Groom Makeup and Grooming", level: "Beginner", desc: "Techniques for natural male grooming and subtle enhancements." },
-    { title: "Professional Hairstyling", level: "All Levels", desc: "From basic blow-dries to intricate bridal up-dos and braids." },
-    { title: "Skin Care and Facial Techniques", level: "Beginner", desc: "Learn skin analysis, prep, and various facial treatments." },
-    { title: "Self-Makeup Course", level: "Beginner", desc: "Perfect your own everyday and party looks with expert guidance." }
+    { title: "Saree Preplatting And Drapping", level: "Advanced", desc: "Learn professional saree draping and pre-pleating techniques, including perfect pleat setting." },
+    { title: "Hair Styling", level: "Beginner", desc: "Learn professional hair styling techniques, including curls hairstyles for weddings, parties, and special occasions." },
+    { title: "Bouquet Designing", level: "All Levels", desc: "Learn creative bouquet designing techniques elegant bouquets for weddings, gifts, and special occasions." },
+    { title: "Skin And Hair", level: "Beginner", desc: "Learn skin analysis, prep, and various facial treatments." },
+    { title: "Nail Art Course", level: "Beginner", desc: "Learn trendy nail art techniques, including creative designs, patterns and special occasions." }
   ];
 
   const handleApply = (courseTitle) => {
@@ -25,18 +25,18 @@ const Academy = () => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-    
+
     // Basic validation handled by HTML5 required attributes
-    
+
     let msg = `*New Course Application*\n`;
     msg += `Name: ${data.name}\n`;
     msg += `Mobile: ${data.mobile}\n`;
     msg += `Course: ${data.course}\n`;
-    if(data.email) msg += `Email: ${data.email}\n`;
-    if(data.age) msg += `Age: ${data.age}\n`;
+    if (data.email) msg += `Email: ${data.email}\n`;
+    if (data.age) msg += `Age: ${data.age}\n`;
     msg += `Experience: ${data.experience}\n`;
-    if(data.batch) msg += `Preferred Batch: ${data.batch}\n`;
-    if(data.message) msg += `Message: ${data.message}`;
+    if (data.batch) msg += `Preferred Batch: ${data.batch}\n`;
+    if (data.message) msg += `Message: ${data.message}`;
 
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
     setIsModalOpen(false);
@@ -56,7 +56,7 @@ const Academy = () => {
           <p className="courses-scroll-hint">Scroll down to explore all courses</p>
           <div className="courses-grid">
             {courses.map((course, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 className="card course-card"
                 initial={{ opacity: 0, y: 20 }}
@@ -70,7 +70,7 @@ const Academy = () => {
                 </div>
                 <h3 className="course-title">{course.title}</h3>
                 <p className="course-desc">{course.desc}</p>
-                <button 
+                <button
                   onClick={() => handleApply(course.title)}
                   className="btn btn-outline w-full mt-4 btn-sm"
                 >
@@ -86,7 +86,7 @@ const Academy = () => {
       <AnimatePresence>
         {isModalOpen && (
           <div className="modal-backdrop">
-            <motion.div 
+            <motion.div
               className="modal-content"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
