@@ -1,9 +1,10 @@
 export const CONFIG = {
-  whatsappNumber: "919876543210", // Placeholder
+  whatsappNumber: "919786527847",
   instagram: "https://www.instagram.com/vijusmakeover/",
-  email: "hello@vjmakeover.com",
-  phone: "+91 98765 43210", // Placeholder
+  email: "Winistonviju@gmail.com",
+  phone: "+91 97865 27847",
   address: "123 Beauty Lane, Styling City, State 123456", // Placeholder
-  mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d144.95373531531664!3d-37.81720997975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b349649%3A0xb6899234e561db11!2sEnvato!5e0!3m2!1sen!2sin!4v1620023343434!5m2!1sen!2sin", // Placeholder
+  mapUrl: "https://maps.app.goo.gl/SpZ26e65omMuJ6ap6?g_st=aw",
+  mapEmbedUrl: "https://maps.google.com/maps?q=Vijus+Makeup+Academy+and+Beauty+Centre,+Thiruvattar+-+Colachel+Rd,+Beach+Road,+Colachel,+Tamil+Nadu+629251&t=&z=15&ie=UTF8&iwloc=&output=embed",
   hours: "Mon - Sun: 9:00 AM - 8:00 PM"
 };

@@ -16,14 +16,14 @@ const Services = () => {
       icon: <Star />,
       title: "Groom Makeup",
       desc: "Natural-looking makeup, grooming, and hairstyling.",
-      img: "/images/groom.jpg",
+      img: "/images/gm1.jpeg",
       position: "center 15%"
     },
     {
       icon: <Scissors />,
       title: "Hair Styling",
       desc: "Bridal hairstyles, curls, buns, braids, and party hairstyles.",
-      img: "/images/vj31.jpg",
+      img: "/images/har8.jpeg",
       position: "center 20%"
     },
     {

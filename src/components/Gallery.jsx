@@ -15,29 +15,29 @@ const Gallery = () => {
     { id: 1, category: 'Bridal', src: '/images/vj1.png', alt: 'Bridal Makeup 1' },
     { id: 2, category: 'Bridal', src: '/images/vj14.png', alt: 'Bridal Makeup 2' },
     { id: 3, category: 'Bridal', src: '/images/vj6.png', alt: 'Bridal Makeup 3' },
-    { id: 4, category: 'Bridal', src: '/images/vj4.png', alt: 'Bridal Makeup 4' },
+    { id: 4, category: 'Bridal', src: '/images/brd2.jpeg', alt: 'Bridal Makeup 4' },
     { id: 13, category: 'Bridal', src: '/images/brd1.jpeg', alt: 'Bridal Makeup 5' },
     { id: 14, category: 'Bridal', src: '/images/vj8.png', alt: 'Bridal Makeup 6' },
 
     { id: 5, category: 'Groom', src: '/images/vj17.png', alt: 'Groom Makeup 1' },
     { id: 6, category: 'Groom', src: '/images/gr12.jpeg', alt: 'Groom Makeup 2' },
-    { id: 15, category: 'Groom', src: '/images/grm1.jpeg', alt: 'Groom Makeup & Hairstyle 3' },
-    { id: 16, category: 'Groom', src: '/images/vj40.png', alt: 'Groom Makeup & Hairstyle 4' },
+    { id: 15, category: 'Groom', src: '/images/grm1.jpeg', alt: 'Groom Makeup 3' },
+    { id: 16, category: 'Groom', src: '/images/grm4.jpeg', alt: 'Groom Makeup 4' },
 
-    { id: 7, category: 'Hair', src: '/images/vj10.png', alt: 'Bridal Hairstyle 1' },
-    { id: 8, category: 'Hair', src: '/images/vj11.png', alt: 'Bridal Hairstyle 2' },
-    { id: 17, category: 'Hair', src: '/images/hr2.jpeg', alt: 'Professional Braided Hairstyle 3' },
-    { id: 18, category: 'Hair', src: '/images/hr1.jpeg', alt: 'Professional Layered Hairstyle 4' },
+    { id: 7, category: 'Hair', src: '/images/har1.jpeg', alt: 'Bridal Hairstyle 1' },
+    { id: 8, category: 'Hair', src: '/images/har3.jpeg', alt: 'Bridal Hairstyle 2' },
+    { id: 17, category: 'Hair', src: '/images/har4.jpeg', alt: 'Bridal Hairstyle 3' },
+    { id: 18, category: 'Hair', src: '/images/har6.jpeg', alt: 'Bridal Hairstyle 4' },
 
     { id: 9, category: 'Party', src: '/images/vj12.png', alt: 'Party Makeup 1' },
     { id: 10, category: 'Party', src: '/images/vj13.png', alt: 'Party Makeup 2' },
-    { id: 19, category: 'Party', src: '/images/fa7.jpeg', alt: 'Party Makeup 3' },
-    { id: 20, category: 'Party', src: '/images/fa5.jpeg', alt: 'Party Makeup 4' },
+    { id: 19, category: 'Party', src: '/images/pt1.jpeg', alt: 'Party Makeup 3' },
+    { id: 20, category: 'Party', src: '/images/pt2.jpeg', alt: 'Party Makeup 4' },
 
-    { id: 11, category: 'Beauty', src: '/images/vj67.jpeg', alt: 'Facial Treatment' },
-    { id: 12, category: 'Beauty', src: '/images/vj15.png', alt: 'Nail Art' },
-    { id: 21, category: 'Beauty', src: '/images/facial-glow.jpg', alt: 'Facial Glow Treatment' },
-    { id: 22, category: 'Beauty', src: '/images/fas1.jpeg', alt: 'Professional Nail Art' },
+    { id: 11, category: 'Beauty', src: '/images/vj67.jpeg', alt: 'beauty 1' },
+    { id: 12, category: 'Beauty', src: '/images/vj15.png', alt: 'beauty 2' },
+    { id: 21, category: 'Beauty', src: '/images/vj16.png', alt: 'beauty 3' },
+    { id: 22, category: 'Beauty', src: '/images/fas1.jpeg', alt: 'beauty 4' },
   ];
 
   const filteredImages = filter === 'All' ? images : images.filter(img => img.category === filter);

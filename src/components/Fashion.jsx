@@ -2,7 +2,7 @@ import React from 'react';
 
 const Fashion = () => {
   const images = [
-    { src: "/images/fashion-award.jpg", alt: "Fashion Award Ceremony" },
+    { src: "/images/vj2.png", alt: "Fashion Award Ceremony" },
     { src: "/images/fashion-1.jpg", alt: "Fashion Style 1" },
     { src: "/images/fashion-2.jpg", alt: "Fashion Style 2" },
     { src: "/images/fashion-3.jpg", alt: "Fashion Style 3" },

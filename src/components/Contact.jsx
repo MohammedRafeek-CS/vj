@@ -10,15 +10,15 @@ const Contact = () => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-    
+
     let msg = `*New Appointment Enquiry*\n`;
     msg += `Name: ${data.name}\n`;
     msg += `Mobile: ${data.mobile}\n`;
     msg += `Service: ${data.service}\n`;
     msg += `Date: ${data.date}\n`;
     msg += `Time: ${data.time}\n`;
-    if(data.location) msg += `Location: ${data.location}\n`;
-    if(data.requirements) msg += `Notes: ${data.requirements}`;
+    if (data.location) msg += `Location: ${data.location}\n`;
+    if (data.requirements) msg += `Notes: ${data.requirements}`;
 
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
     setSubmitStatus('Booking request prepared! Please send the message on WhatsApp to confirm.');
@@ -35,13 +35,13 @@ const Contact = () => {
         <div className="contact-grid">
           <div className="contact-info">
             <div className="info-card card">
-              <div className="info-item">
+              <a href={`tel:${CONFIG.phone.replace(/[^0-9+]/g, '')}`} className="info-item">
                 <div className="icon-circle"><Phone size={20} /></div>
                 <div>
                   <h4>Call Us</h4>
                   <p>{CONFIG.phone}</p>
                 </div>
-              </div>
+              </a>
               <div className="info-item">
                 <div className="icon-circle"><Mail size={20} /></div>
                 <div>
@@ -49,13 +49,13 @@ const Contact = () => {
                   <p>{CONFIG.email}</p>
                 </div>
               </div>
-              <div className="info-item">
+              <a href={CONFIG.mapUrl} target="_blank" rel="noreferrer" className="info-item">
                 <div className="icon-circle"><MapPin size={20} /></div>
                 <div>
                   <h4>Location</h4>
                   <p>{CONFIG.address}</p>
                 </div>
-              </div>
+              </a>
               <div className="info-item">
                 <div className="icon-circle"><Clock size={20} /></div>
                 <div>
@@ -63,7 +63,7 @@ const Contact = () => {
                   <p>{CONFIG.hours}</p>
                 </div>
               </div>
-              
+
               <div className="contact-actions mt-4">
                 <a href={`https://wa.me/${CONFIG.whatsappNumber}`} target="_blank" rel="noreferrer" className="btn btn-primary w-full">
                   Chat on WhatsApp
@@ -75,22 +75,32 @@ const Contact = () => {
             </div>
 
             <div className="map-container card mt-4">
-              <iframe 
-                src={CONFIG.mapUrl} 
-                width="100%" 
-                height="250" 
-                style={{ border: 0 }} 
-                allowFullScreen="" 
-                loading="lazy" 
+              <iframe
+                src={CONFIG.mapEmbedUrl}
+                width="100%"
+                height="250"
+                style={{ border: 0, display: 'block' }}
+                allowFullScreen=""
+                loading="lazy"
                 title="Google Maps"
               ></iframe>
+              <div style={{ padding: '1rem' }}>
+                <a
+                  href={CONFIG.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary w-full"
+                >
+                  <MapPin size={18} className="mr-2" /> View Location on Google Maps
+                </a>
+              </div>
             </div>
           </div>
 
           <div className="contact-form-card card">
             <h3>Book an Appointment</h3>
             <p className="form-desc">Fill out the form below and we will confirm your appointment via WhatsApp.</p>
-            
+
             <form onSubmit={handleBookingSubmit} className="booking-form">
               <div className="form-group">
                 <label>Full Name *</label>
@@ -130,9 +140,9 @@ const Contact = () => {
                 <label>Additional Requirements (Optional)</label>
                 <textarea name="requirements" className="form-control" rows="3"></textarea>
               </div>
-              
+
               {submitStatus && <div className="status-msg">{submitStatus}</div>}
-              
+
               <button type="submit" className="btn btn-primary w-full">Request Appointment</button>
             </form>
           </div>
