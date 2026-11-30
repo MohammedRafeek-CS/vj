@@ -8,7 +8,7 @@ const Gallery = () => {
   const [filter, setFilter] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  const categories = ['All', 'Bridal', 'Groom', 'Hair', 'Party', 'Beauty'];
+  const categories = ['All', 'Bridal', 'Groom', 'Hair', 'Party', 'Fashion', 'Bridal Bouquet'];
 
   // Gallery images with 2 additional photos per category
   const images = [
@@ -28,16 +28,47 @@ const Gallery = () => {
     { id: 8, category: 'Hair', src: '/images/har3.jpeg', alt: 'Bridal Hairstyle 2' },
     { id: 17, category: 'Hair', src: '/images/har4.jpeg', alt: 'Bridal Hairstyle 3' },
     { id: 18, category: 'Hair', src: '/images/har6.jpeg', alt: 'Bridal Hairstyle 4' },
+    { id: 48, category: 'Hair', src: '/images/h1.jpeg', alt: 'Bridal Hairstyle 4' },
+    { id: 49, category: 'Hair', src: '/images/h2.jpeg', alt: 'Bridal Hairstyle 4' },
+    { id: 50, category: 'Hair', src: '/images/h4.jpeg', alt: 'Bridal Hairstyle 4' },
+    { id: 51, category: 'Hair', src: '/images/h5.jpeg', alt: 'Bridal Hairstyle 4' },
+    { id: 52, category: 'Hair', src: '/images/har8.jpeg', alt: 'Bridal Hairstyle 4' },
 
     { id: 9, category: 'Party', src: '/images/vj12.png', alt: 'Party Makeup 1' },
     { id: 10, category: 'Party', src: '/images/vj13.png', alt: 'Party Makeup 2' },
     { id: 19, category: 'Party', src: '/images/pt1.jpeg', alt: 'Party Makeup 3' },
     { id: 20, category: 'Party', src: '/images/pt2.jpeg', alt: 'Party Makeup 4' },
 
-    { id: 11, category: 'Beauty', src: '/images/vj67.jpeg', alt: 'beauty 1' },
-    { id: 12, category: 'Beauty', src: '/images/vj15.png', alt: 'beauty 2' },
-    { id: 21, category: 'Beauty', src: '/images/vj16.png', alt: 'beauty 3' },
-    { id: 22, category: 'Beauty', src: '/images/fas1.jpeg', alt: 'beauty 4' },
+    { id: 11, category: 'Fashion', src: '/images/vj67.jpeg', alt: 'Fashion 1' },
+    { id: 12, category: 'Fashion', src: '/images/vj15.png', alt: 'Fashion 2' },
+    { id: 21, category: 'Fashion', src: '/images/vj16.png', alt: 'Fashion 3' },
+    { id: 22, category: 'Fashion', src: '/images/fas1.jpeg', alt: 'Fashion 4' },
+    { id: 40, category: 'Fashion', src: '/images/fa13.jpeg', alt: 'Fashion 5' },
+
+    { id: 23, category: 'Bridal', src: '/images/brd6.jpeg', alt: 'Bridal Makeup 7' },
+    { id: 24, category: 'Bridal', src: '/images/brd3.jpeg', alt: 'Bridal Makeup 8' },
+    { id: 25, category: 'Bridal', src: '/images/brd7.jpeg', alt: 'Bridal Makeup 9' },
+    { id: 26, category: 'Bridal', src: '/images/brd13.jpeg', alt: 'Bridal Makeup 10' },
+    { id: 41, category: 'Bridal', src: '/images/brd4.jpeg', alt: 'Bridal Makeup 11' },
+    { id: 42, category: 'Bridal', src: '/images/brd8.jpeg', alt: 'Bridal Makeup 12' },
+    { id: 43, category: 'Bridal', src: '/images/brd9.jpeg', alt: 'Bridal Makeup 13' },
+    { id: 44, category: 'Bridal', src: '/images/brd5.jpeg', alt: 'Bridal Makeup 14' },
+    { id: 45, category: 'Bridal', src: '/images/brd12.jpeg', alt: 'Bridal Makeup 15' },
+    { id: 46, category: 'Bridal', src: '/images/brd14.jpeg', alt: 'Bridal Makeup 16' },
+    { id: 47, category: 'Bridal', src: '/images/brd15.jpeg', alt: 'Bridal Makeup 17' },
+    { id: 27, category: 'Bridal Bouquet', src: '/images/bb1.jpeg', alt: 'Bridal Bouquet 1' },
+    { id: 28, category: 'Bridal Bouquet', src: '/images/bb2.jpeg', alt: 'Bridal Bouquet 2' },
+    { id: 29, category: 'Bridal Bouquet', src: '/images/bb3.jpeg', alt: 'Bridal Bouquet 3' },
+    { id: 30, category: 'Bridal Bouquet', src: '/images/bb4.jpeg', alt: 'Bridal Bouquet 4' },
+    { id: 31, category: 'Bridal Bouquet', src: '/images/bb5.jpeg', alt: 'Bridal Bouquet 5' },
+    { id: 32, category: 'Bridal Bouquet', src: '/images/bb6.jpeg', alt: 'Bridal Bouquet 6' },
+    { id: 33, category: 'Bridal Bouquet', src: '/images/bb7.jpeg', alt: 'Bridal Bouquet 7' },
+    { id: 34, category: 'Bridal Bouquet', src: '/images/bb8.jpeg', alt: 'Bridal Bouquet 8' },
+    { id: 35, category: 'Bridal Bouquet', src: '/images/bb9.jpeg', alt: 'Bridal Bouquet 9' },
+    { id: 36, category: 'Bridal Bouquet', src: '/images/bb10.jpeg', alt: 'Bridal Bouquet 10' },
+    { id: 37, category: 'Bridal Bouquet', src: '/images/bb11.jpeg', alt: 'Bridal Bouquet 11' },
+    { id: 38, category: 'Bridal Bouquet', src: '/images/bb12.jpeg', alt: 'Bridal Bouquet 12' },
+    { id: 39, category: 'Bridal Bouquet', src: '/images/bb13.jpeg', alt: 'Bridal Bouquet 13' },
   ];
 
   const filteredImages = filter === 'All' ? images : images.filter(img => img.category === filter);

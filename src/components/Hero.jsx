@@ -42,7 +42,9 @@ const Hero = () => {
         .hero-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to bottom, rgba(255,245,242,0.8), rgba(212,154,137,0.6));
+          background: 
+            radial-gradient(ellipse 65% 55% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 250, 248, 0.5) 35%, rgba(255, 245, 242, 0.2) 65%, transparent 100%),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(212, 154, 137, 0.15) 100%);
         }
         .hero-content {
           position: relative;
@@ -59,6 +61,7 @@ const Hero = () => {
           margin-bottom: 1rem;
         }
         .hero-title {
+          text-shadow: 0 0 25px rgba(255, 255, 255, 0.95), 0 0 50px rgba(255, 255, 255, 0.7);
           font-size: 5rem;
           color: var(--text-dark);
           margin-bottom: 1.5rem;
@@ -69,6 +72,7 @@ const Hero = () => {
           color: var(--text-dark);
           margin-bottom: 2.5rem;
           font-weight: 500;
+          text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
         }
         .hero-buttons {
           display: flex;
@@ -96,8 +100,10 @@ const Hero = () => {
             background-attachment: scroll;
           }
           .hero-overlay {
-            /* Create a gradient that blends the bottom of the image smoothly */
-            background: linear-gradient(to bottom, rgba(255,245,242,0.6) 0%, rgba(223,178,164,0.95) 40%, rgba(212,154,137,1) 100%);
+            /* Soft white smoky mist behind text with smooth bottom fade */
+            background: 
+              radial-gradient(ellipse 90% 50% at 50% 50%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 250, 248, 0.45) 45%, transparent 100%),
+              linear-gradient(to bottom, rgba(255, 245, 242, 0.15) 0%, rgba(223, 178, 164, 0.85) 45%, rgba(212, 154, 137, 0.95) 100%);
           }
           .hero-content {
             padding: 1rem;

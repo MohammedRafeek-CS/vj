@@ -130,6 +130,7 @@ const Fashion = () => {
         .item-6 { grid-column: span 1; grid-row: span 1; }
         .item-7 { grid-column: span 1; grid-row: span 1; }
         .item-8 { grid-column: span 2; grid-row: span 1; }
+        .item-8 .fashion-image { object-position: center center; }
         .item-9 { grid-column: span 1; grid-row: span 1; }
         .item-10 { grid-column: span 1; grid-row: span 1; }
 
