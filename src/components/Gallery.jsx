@@ -44,6 +44,8 @@ const Gallery = () => {
     { id: 21, category: 'Fashion', src: '/images/vj16.png', alt: 'Fashion 3' },
     { id: 22, category: 'Fashion', src: '/images/fas1.jpeg', alt: 'Fashion 4' },
     { id: 40, category: 'Fashion', src: '/images/fa13.jpeg', alt: 'Fashion 5' },
+    { id: 53, category: 'Fashion', src: '/images/23.png', alt: 'Fashion 6' },
+
 
     { id: 23, category: 'Bridal', src: '/images/brd6.jpeg', alt: 'Bridal Makeup 7' },
     { id: 24, category: 'Bridal', src: '/images/brd3.jpeg', alt: 'Bridal Makeup 8' },
@@ -56,6 +58,7 @@ const Gallery = () => {
     { id: 45, category: 'Bridal', src: '/images/brd12.jpeg', alt: 'Bridal Makeup 15' },
     { id: 46, category: 'Bridal', src: '/images/brd14.jpeg', alt: 'Bridal Makeup 16' },
     { id: 47, category: 'Bridal', src: '/images/brd15.jpeg', alt: 'Bridal Makeup 17' },
+    { id: 54, category: 'Bridal', src: '/images/24.png', alt: 'Bridal Makeup 18' },
     { id: 27, category: 'Bridal Bouquet', src: '/images/bb1.jpeg', alt: 'Bridal Bouquet 1' },
     { id: 28, category: 'Bridal Bouquet', src: '/images/bb2.jpeg', alt: 'Bridal Bouquet 2' },
     { id: 29, category: 'Bridal Bouquet', src: '/images/bb3.jpeg', alt: 'Bridal Bouquet 3' },
