@@ -18,11 +18,16 @@ const Gallery = () => {
     { id: 4, category: 'Bridal', src: '/images/brd2.jpeg', alt: 'Bridal Makeup 4' },
     { id: 13, category: 'Bridal', src: '/images/brd1.jpeg', alt: 'Bridal Makeup 5' },
     { id: 14, category: 'Bridal', src: '/images/vj8.png', alt: 'Bridal Makeup 6' },
+    { id: 60, category: 'Bridal', src: '/images/vj4.png', alt: 'Bridal Makeup 7' },
 
     { id: 5, category: 'Groom', src: '/images/vj17.png', alt: 'Groom Makeup 1' },
     { id: 6, category: 'Groom', src: '/images/gr12.jpeg', alt: 'Groom Makeup 2' },
     { id: 15, category: 'Groom', src: '/images/grm1.jpeg', alt: 'Groom Makeup 3' },
     { id: 16, category: 'Groom', src: '/images/grm4.jpeg', alt: 'Groom Makeup 4' },
+    { id: 57, category: 'Groom', src: '/images/vj40.png', alt: 'Groom Makeup 5' },
+    { id: 58, category: 'Groom', src: '/images/gm1.jpeg', alt: 'Groom Makeup 6' },
+    { id: 59, category: 'Groom', src: '/images/groom.jpg', alt: 'Groom Makeup 7' },
+
 
     { id: 7, category: 'Hair', src: '/images/har1.jpeg', alt: 'Bridal Hairstyle 1' },
     { id: 8, category: 'Hair', src: '/images/har3.jpeg', alt: 'Bridal Hairstyle 2' },
@@ -45,7 +50,12 @@ const Gallery = () => {
     { id: 22, category: 'Fashion', src: '/images/fas1.jpeg', alt: 'Fashion 4' },
     { id: 40, category: 'Fashion', src: '/images/fa13.jpeg', alt: 'Fashion 5' },
     { id: 53, category: 'Fashion', src: '/images/23.png', alt: 'Fashion 6' },
-
+    { id: 61, category: 'Fashion', src: '/images/fa7.jpeg', alt: 'Fashion 7' },
+    { id: 62, category: 'Fashion', src: '/images/fa2.jpeg', alt: 'Fashion 8' },
+    { id: 63, category: 'Fashion', src: '/images/fa3.jpeg', alt: 'Fashion 9' },
+    { id: 64, category: 'Fashion', src: '/images/fa5.jpeg', alt: 'Fashion 10' },
+    { id: 65, category: 'Fashion', src: '/images/fa8.jpeg', alt: 'Fashion 11' },
+    { id: 66, category: 'Fashion', src: '/images/fa9.jpeg', alt: 'Fashion 12' },
 
     { id: 23, category: 'Bridal', src: '/images/brd6.jpeg', alt: 'Bridal Makeup 7' },
     { id: 24, category: 'Bridal', src: '/images/brd3.jpeg', alt: 'Bridal Makeup 8' },
